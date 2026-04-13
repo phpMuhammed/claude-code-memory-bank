@@ -1,6 +1,8 @@
-# Memory Bank System v0.8
+# Memory Bank System v0.8 (Cursor + Claude Code fork)
 
-A token-optimized, hierarchical task management system that uses Cursor 2.0 commands for efficient development workflows.
+A token-optimized, hierarchical task management system that uses slash commands for efficient development workflows.
+
+This fork adds **Claude Code** support alongside the original Cursor 2.0 commands. The same six commands are available in both editors: `/van`, `/plan` (renamed to `/vplan` in Claude Code to avoid confusion with Claude Code's built-in Plan Mode), `/creative`, `/build`, `/reflect`, `/archive`. See the [Claude Code Support](#claude-code-support) section below.
 
 ```mermaid
 graph TD
@@ -100,8 +102,8 @@ For a detailed explanation of how Memory Bank implements these principles, see t
 
 ### Prerequisites
 
-- **Cursor Editor**: Version 2.0 or higher is required (commands feature)
-- **AI Model**: Claude 4 Sonnet or Claude 4 Opus is recommended for best results, especially for `/creative` command's "Think" tool methodology
+- **Editor**: Either **Cursor 2.0+** (for `.cursor/commands/`) or **Claude Code** (for `.claude/commands/`)
+- **AI Model**: Claude 4 Sonnet / Opus (or newer, e.g. Claude 4.6) is recommended, especially for the `/creative` command's "Think" tool methodology
 
 ### Step 1: Get the Files
 
@@ -139,7 +141,39 @@ After extracting it from the ZIP file:
 
 3. **Follow the workflow** - each command will guide you to the next step
 
-See [`.cursor/commands/README.md`](.cursor/commands/README.md) for detailed command documentation.
+See [`COMMANDS_README.md`](COMMANDS_README.md) for detailed command documentation.
+
+## Claude Code Support
+
+This fork is usable as-is in [Claude Code](https://claude.com/claude-code). The `.claude/commands/` directory mirrors the Cursor commands, so the same workflow (`/van → /vplan → /creative → /build → /reflect → /archive`) works in the Claude Code CLI, desktop app, web app, and IDE extensions.
+
+> **Naming note:** In the Claude Code side, the planning command is `/vplan` (not `/plan`) to avoid confusion with Claude Code's built-in Plan Mode (Shift+Tab). The Cursor side still uses `/plan`. Everything else is named identically.
+
+### How it works in Claude Code
+
+- Slash commands live in `.claude/commands/*.md` and are auto-discovered by Claude Code when invoked from the project root.
+- Rule files remain at `.cursor/rules/isolation_rules/` (shared between both editors). Claude Code reads them via the built-in `Read` tool when a command tells it to load a rule — so no duplication is needed.
+- The Memory Bank files still live under `memory-bank/` at the project root and are created/updated by the same commands.
+
+### Setup (Claude Code)
+
+1. Clone this repo into (or next to) your project:
+   ```bash
+   git clone https://github.com/vanzan01/cursor-memory-bank.git
+   ```
+2. Ensure both `.claude/` and `.cursor/rules/` are present at the project root (the clone includes both).
+3. Start Claude Code in the project directory and type `/` to see the commands:
+   - `/van`, `/vplan`, `/creative`, `/build`, `/reflect`, `/archive`
+4. Begin with:
+   ```
+   /van Initialize project for adding user authentication feature
+   ```
+
+### Compatibility with built-in Claude Code commands and skills
+
+The Memory Bank command names (`van`, `vplan`, `creative`, `build`, `reflect`, `archive`) do **not** collide with any built-in Claude Code slash commands or bundled skills (e.g. `/help`, `/clear`, `/fast`, `/commit`, `/review-pr`, `/loop`, `/schedule`, `simplify`, `update-config`, `keybindings-help`, `claude-api`). They coexist safely.
+
+> Why `/vplan` instead of `/plan`? Claude Code has a built-in **Plan Mode** (activated via Shift+Tab / the `EnterPlanMode` tool). It is not technically a slash command, but the naming is close enough to cause confusion in practice. The planning command in the Claude Code side of this fork is therefore exposed as `/vplan`. The Cursor side is unchanged and still uses `/plan`.
 
 ## Basic Usage
 

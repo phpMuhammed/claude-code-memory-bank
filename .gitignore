@@ -72,6 +72,5 @@ pids
 # Cursor specific
 .cursor/workspace/ 
 
-#claude.code specific
-.claude/
-CLAUDE.md
+# Claude Code specific
+.claude/settings.local.json
